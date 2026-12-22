@@ -1,2 +1,5 @@
 body { margin: 0; font-family: system-ui, sans-serif; color: #111; background: #fff; }
 main { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; }
+label { display: block; margin-bottom: 1rem; }
+input { display: block; box-sizing: border-box; width: 100%; padding: .6rem; font-size: 1rem; }
+button { padding: .6rem 1.2rem; font-size: 1rem; cursor: pointer; }
