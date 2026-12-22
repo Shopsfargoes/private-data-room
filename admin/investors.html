@@ -19,12 +19,15 @@
     <section id="access" hidden>
       <p id="status"></p>
       <label>Expires (optional) <input id="expires" type="datetime-local"></label>
-      <p><label><input id="download" type="checkbox" style="display:inline;width:auto"> Allow downloads</label></p>
+      <p><label><input id="all" type="checkbox"> All folders and files</label>
+        <label><input id="download" type="checkbox"> Allow downloads</label></p>
       <button id="save">Save and activate</button>
       <button id="revoke">Revoke access</button>
-      <h2>Folders</h2>
-      <p>Access to a folder includes its subfolders. Changes save immediately.</p>
-      <div id="folders"></div>
+      <div id="folderAccess">
+        <h2>Folders</h2>
+        <p>Access to a folder includes its subfolders. Changes save immediately.</p>
+        <div id="folders"></div>
+      </div>
     </section>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
