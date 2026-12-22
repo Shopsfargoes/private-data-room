@@ -4,9 +4,17 @@
     const open = new Set();
     let rows = [], byId = new Map(), selected = null;
   
-    const { data: rooms } = await db.from("data_rooms").select("id").order("created_at").limit(1);
+    const { data: rooms, error: roomError } = await db.from("data_rooms")
+      .select("id").order("created_at").limit(1);
     const room = rooms?.[0];
-    if (!room) return;
+    if (!room) {
+      if ($("tools")) {
+        $("message").textContent = roomError
+          ? `Could not load the data room: ${roomError.message}`
+          : "No data room found. Create one in the Supabase SQL Editor.";
+      }
+      return;
+    }
   
     const sorted = (list) => list.filter((f) => !f.deleted_at).sort((a, b) =>
       a.sort_order - b.sort_order || a.name.localeCompare(b.name, undefined, { numeric: true }));
