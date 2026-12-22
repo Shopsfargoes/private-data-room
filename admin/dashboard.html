@@ -29,6 +29,8 @@
     <ul id="files"></ul>
     <label>Upload files <input id="pickFiles" type="file" multiple></label>
     <label>Upload a folder <input id="pickFolder" type="file" webkitdirectory></label>
+    <p class="hint">PDF, Word, Excel, PowerPoint, CSV, text, PNG or JPG, up to 50 MB each.</p>
+    <progress id="bar" max="100" value="0" aria-label="Upload progress" hidden></progress>
     <p id="progress" role="status"></p>
     <ul id="uploads"></ul>
     <button id="retry" hidden>Retry failed</button>
