@@ -24,11 +24,19 @@
     </div>
     <p id="crumbs"></p>
     <div id="tree"></div>
+    <h2 id="folderName"></h2>
+    <ul id="files"></ul>
+    <label>Upload files <input id="pickFiles" type="file" multiple></label>
+    <label>Upload a folder <input id="pickFolder" type="file" webkitdirectory></label>
+    <p id="progress" role="status"></p>
+    <ul id="uploads"></ul>
+    <button id="retry" hidden>Retry failed</button>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/assets/js/config.js"></script>
   <script src="/assets/js/supabase-client.js"></script>
   <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/uploads.js"></script>
   <script src="/assets/js/folders.js"></script>
 </body>
 </html>

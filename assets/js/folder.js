@@ -65,6 +65,7 @@
       $("tree").replaceChildren(list(roots(), true));
       if (!roots().length) $("tree").textContent = "No folders yet.";
       $("crumbs").textContent = selected ? pathOf(selected) : "";
+      window.onFolderChange?.(selected);
       const target = $("target");
       if (!target) return;
       target.replaceChildren(new Option("Move to…", ""), new Option("Top level", "top"));
@@ -131,5 +132,6 @@
       };
     }
   
+    window.explorer = { roomId: room.id, children, roots, load };
     await load();
   })();
