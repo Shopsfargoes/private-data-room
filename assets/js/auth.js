@@ -12,7 +12,6 @@
   }
   const home = (p) => (p.role === "admin" ? "/admin/dashboard.html" : "/investor/dashboard.html");
 
-  // Accounts with an authenticator must enter a code before changing the password.
   async function confirmCode() {
     const { data: level } = await db.auth.mfa.getAuthenticatorAssuranceLevel();
     if (level?.nextLevel !== "aal2" || level.currentLevel === "aal2") return true;
@@ -67,6 +66,7 @@
       : "Your access is not active. Contact the administrator.";
   }
   $("signout").onclick = async () => {
+    await db.rpc("log_logout");
     await db.auth.signOut();
     go("/login.html");
   };

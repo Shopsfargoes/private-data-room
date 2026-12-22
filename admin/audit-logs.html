@@ -9,7 +9,17 @@
 <body data-page="audit">
   <main hidden>
     <p><a href="/admin/dashboard.html">Back to dashboard</a></p>
-    <h1>Latest activity</h1>
+    <h1>Activity</h1>
+    <label>Person <select id="person"><option value="">Everyone</option></select></label>
+    <label>Action <select id="action">
+      <option value="">All actions</option>
+      <option value="login">Logins</option>
+      <option value="logout">Logouts</option>
+      <option value="document">Files</option>
+      <option value="folder">Folders and folder access</option>
+      <option value="data_room_members">Investor access</option>
+    </select></label>
+    <label>From date <input id="from" type="date"></label>
     <ul id="log"></ul>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
