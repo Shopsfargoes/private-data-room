@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Investors</title>
+  <link rel="stylesheet" href="/assets/css/global.css">
+</head>
+<body data-page="investors">
+  <main hidden>
+    <p><a href="/admin/dashboard.html">Back to dashboard</a></p>
+    <h1>Investors</h1>
+    <form id="invite">
+      <label>Invite by email <input id="email" type="email" required></label>
+      <button>Send invite</button>
+    </form>
+    <p id="message" role="status"></p>
+    <label>Investor <select id="person"></select></label>
+    <section id="access" hidden>
+      <p id="status"></p>
+      <label>Expires (optional) <input id="expires" type="datetime-local"></label>
+      <p><label><input id="download" type="checkbox" style="display:inline;width:auto"> Allow downloads</label></p>
+      <button id="save">Save and activate</button>
+      <button id="revoke">Revoke access</button>
+      <h2>Folders</h2>
+      <p>Access to a folder includes its subfolders. Changes save immediately.</p>
+      <div id="folders"></div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/supabase-client.js"></script>
+  <script src="/assets/js/investors.js"></script>
+</body>
+</html>
