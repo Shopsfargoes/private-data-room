@@ -1,5 +1,49 @@
-body { margin: 0; font-family: system-ui, sans-serif; color: #111; background: #fff; }
-main { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; }
-label { display: block; margin-bottom: 1rem; }
-input { display: block; box-sizing: border-box; width: 100%; padding: .6rem; font-size: 1rem; }
-button { padding: .6rem 1.2rem; font-size: 1rem; cursor: pointer; }
+:root {
+    --green: #2f6b1f; --green-soft: #eef4ec; --text: #141414;
+    --muted: #666; --line: #e4e4e4; --page: #f6f7f6;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--page); color: var(--text); line-height: 1.5;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 52rem; margin: 2rem auto; padding: 2rem; background: #fff;
+    border: 1px solid var(--line); border-radius: 16px; }
+  h1 { margin: 0 0 .5rem; font-size: 1.6rem; }
+  h2 { margin: 2rem 0 .75rem; font-size: 1.15rem; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+  a { color: var(--green); font-weight: 600; }
+  #who { color: var(--muted); margin-top: 0; }
+  
+  label { display: block; margin-bottom: 1rem; font-weight: 600; font-size: .9rem; }
+  input, select { font: inherit; font-weight: normal; padding: .6rem .75rem; background: #fff;
+    border: 1px solid #ccc; border-radius: 8px; max-width: 100%; }
+  input:not([type="checkbox"]):not([type="file"]) { display: block; width: 100%; margin-top: .3rem; }
+  input[type="file"] { display: block; width: 100%; margin-top: .3rem; border-style: dashed; }
+  input[type="checkbox"] { accent-color: var(--green); margin-right: .4rem; }
+  
+  button { font: inherit; font-size: .9rem; padding: .5rem 1rem; margin: 0 .35rem .35rem 0;
+    background: #fff; color: var(--text); border: 1px solid #ccc; border-radius: 8px; cursor: pointer; }
+  button:hover { border-color: var(--green); background: var(--green-soft); }
+  form button, #save { background: var(--green); border-color: var(--green); color: #fff; }
+  form button:hover, #save:hover { background: #24551a; }
+  #revoke, [data-act="archive"] { color: #a32020; }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  
+  ul { list-style: none; padding: 0; }
+  li { padding: .6rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  li button { margin-left: .5rem; padding: .25rem .7rem; }
+  #log { font-size: .85rem; }
+  #folders select { display: block; margin-top: .3rem; }
+  #message:not(:empty), #progress:not(:empty) { background: var(--green-soft);
+    padding: .6rem .8rem; border-radius: 8px; }
+  
+  body[data-page="login"] main, body[data-page="set-password"] main { max-width: 26rem; margin-top: 12vh; }
+  body[data-page="login"] button, body[data-page="set-password"] button { width: 100%; }
+  
+  dialog { border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
+  dialog::backdrop { background: rgb(0 0 0 / .5); }
+  dialog canvas { display: block; margin-bottom: 1rem; border: 1px solid var(--line); }
+  
+  @media (max-width: 600px) {
+    main { margin: 0; padding: 1.25rem 1rem; border: 0; border-radius: 0; min-height: 100vh; }
+    input, select { font-size: 16px; }
+  }
