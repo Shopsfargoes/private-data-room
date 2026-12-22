@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verification code</title>
+  <link rel="stylesheet" href="/assets/css/global.css">
+</head>
+<body data-page="mfa">
+  <main>
+    <h1>Verification code</h1>
+    <div id="setup" hidden>
+      <p>Scan this with your authenticator app, or type in the key.</p>
+      <img id="qr" alt="QR code for your authenticator app" width="200" height="200">
+      <p id="secret" style="overflow-wrap:anywhere"></p>
+    </div>
+    <form id="form">
+      <label>Six-digit code <input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+      <button>Verify</button>
+    </form>
+    <p id="message" role="alert"></p>
+    <button id="signout">Sign out</button>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/supabase-client.js"></script>
+  <script src="/assets/js/mfa.js"></script>
+</body>
+</html>
