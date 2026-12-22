@@ -5,17 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Data room</title>
   <link rel="stylesheet" href="/assets/css/global.css">
+  <link rel="stylesheet" href="/assets/css/explorer.css">
 </head>
 <body data-page="investor">
   <main hidden>
     <h1>Data room</h1>
     <p id="who"></p>
-    <p id="message"></p>
     <button id="signout">Sign out</button>
+    <p id="message" role="status"></p>
+    <p id="crumbs"></p>
+    <div id="tree"></div>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/assets/js/config.js"></script>
   <script src="/assets/js/supabase-client.js"></script>
   <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/folders.js"></script>
 </body>
 </html>

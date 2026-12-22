@@ -5,17 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin dashboard</title>
   <link rel="stylesheet" href="/assets/css/global.css">
+  <link rel="stylesheet" href="/assets/css/explorer.css">
 </head>
 <body data-page="admin">
   <main hidden>
     <h1>Admin dashboard</h1>
     <p id="who"></p>
-    <p id="message">Folders arrive in Phase 4.</p>
     <button id="signout">Sign out</button>
+    <p id="message" role="status"></p>
+    <div id="tools">
+      <button data-act="top">New section</button>
+      <button data-act="child">New subfolder</button>
+      <button data-act="rename">Rename</button>
+      <button data-act="up">Move up</button>
+      <button data-act="down">Move down</button>
+      <button data-act="archive">Archive</button>
+      <select id="target" aria-label="Move selected folder to"></select>
+    </div>
+    <p id="crumbs"></p>
+    <div id="tree"></div>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/assets/js/config.js"></script>
   <script src="/assets/js/supabase-client.js"></script>
   <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/folders.js"></script>
 </body>
 </html>
